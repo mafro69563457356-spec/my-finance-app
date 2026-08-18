@@ -1,0 +1,436 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Finance V6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <main class="screen active" id="home-screen">
+
+        <header class="header">
+            <div>
+                <p class="welcome">Твои финансы</p>
+                <h1>My Finance 💰</h1>
+            </div>
+
+            <div class="avatar">👤</div>
+        </header>
+
+
+        <section class="balance-card">
+            <p>Свободные деньги</p>
+            <h2 id="balance">0 ₽</h2>
+
+            <div class="balance-info">
+                <div>
+                    <span>Доход</span>
+                    <strong id="income">0 ₽</strong>
+                </div>
+
+                <div>
+                    <span>Расходы</span>
+                    <strong id="expenses">0 ₽</strong>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="budget-card">
+
+            <div class="budget-header">
+                <div>
+                    <span>📅 Бюджет на сегодня</span>
+                    <h2 id="daily-limit">0 ₽</h2>
+                </div>
+
+                <div id="budget-status" class="status-badge">
+                    🟢 Норма
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress" id="daily-progress"></div>
+            </div>
+
+            <div class="budget-row">
+                <span>Потрачено сегодня</span>
+                <strong id="today-expenses">0 ₽</strong>
+            </div>
+
+            <div class="budget-row">
+                <span>Осталось сегодня</span>
+                <strong id="today-left">0 ₽</strong>
+            </div>
+
+            <p id="budget-message" class="budget-message">
+                Ты укладываешься в дневной лимит 👍
+            </p>
+
+        </section>
+
+
+        <section class="goal-card">
+
+            <div class="section-title">
+                <div>
+                    <span>🎯 Финансовая цель</span>
+                    <h3 id="goal">0 ₽</h3>
+                </div>
+
+                <strong id="goal-percent">0%</strong>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <p class="goal-text">
+                Осталось заработать
+                <strong id="remaining">0 ₽</strong>
+            </p>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>Последние расходы</h2>
+
+                <button class="add-button" id="open-expense">+</button>
+            </div>
+
+            <div class="expenses-list" id="expenses-list"></div>
+
+        </section>
+
+
+        <button class="main-add-button" id="main-add-expense">
+            ＋ Добавить расход
+        </button>
+
+    </main>
+
+
+    <main class="screen" id="analytics-screen">
+
+        <header class="page-header">
+            <p class="welcome">Твоя финансовая картина</p>
+            <h1>Анализ 📊</h1>
+        </header>
+
+
+        <section class="analytics-main-card">
+            <span>💎 Свободные деньги</span>
+            <h2 id="analytics-balance">0 ₽</h2>
+            <p id="analytics-saving-percent">0% дохода осталось</p>
+        </section>
+
+
+        <section class="health-card">
+
+            <div>
+                <span>Финансовое здоровье</span>
+                <strong id="health-score">0/100</strong>
+            </div>
+
+            <div class="health-progress">
+                <div id="health-progress"></div>
+            </div>
+
+            <p id="health-text">
+                Добавляй расходы для анализа.
+            </p>
+
+        </section>
+
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card">
+                <span>💵</span>
+                <p>Доход</p>
+                <strong id="analytics-income">0 ₽</strong>
+            </div>
+
+            <div class="analytics-card">
+                <span>💸</span>
+                <p>Расходы</p>
+                <strong id="analytics-expenses">0 ₽</strong>
+            </div>
+
+            <div class="analytics-card">
+                <span>📅</span>
+                <p>В среднем в день</p>
+                <strong id="analytics-average">0 ₽</strong>
+            </div>
+
+            <div class="analytics-card">
+                <span>📈</span>
+                <p>Расходы от дохода</p>
+                <strong id="analytics-expense-percent">0%</strong>
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>Расходы по категориям</h2>
+            </div>
+
+            <div class="category-stats" id="category-stats"></div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>🔮 Прогноз</h2>
+            </div>
+
+            <div class="forecast-card" id="forecast">
+                Пока недостаточно данных.
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-header">
+                <h2>💡 Инсайт</h2>
+            </div>
+
+            <div class="insight-card" id="financial-insight">
+                Добавляй расходы, чтобы получить персональный анализ.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <main class="screen" id="goals-screen">
+
+        <header class="page-header">
+            <p class="welcome">Планируй будущее</p>
+            <h1>Цели 🎯</h1>
+        </header>
+
+
+        <section class="goal-card">
+
+            <span>Главная цель</span>
+
+            <h2 id="goals-main-value">0 ₽</h2>
+
+            <div class="progress-container">
+                <div class="progress" id="goals-progress"></div>
+            </div>
+
+            <p class="goal-text">
+                Прогресс:
+                <strong id="goals-percent">0%</strong>
+            </p>
+
+        </section>
+
+
+        <button class="main-add-button" id="edit-goal">
+            🎯 Изменить цель
+        </button>
+
+    </main>
+
+
+    <main class="screen" id="settings-screen">
+
+        <header class="page-header">
+            <p class="welcome">Управление приложением</p>
+            <h1>Настройки ⚙️</h1>
+        </header>
+
+
+        <section class="settings-list">
+
+            <button class="setting-item" id="edit-income">
+                <span>💵</span>
+
+                <div>
+                    <strong>Текущий доход</strong>
+                    <small>Изменить месячный доход</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+
+            <button class="setting-item" id="edit-goal-setting">
+                <span>🎯</span>
+
+                <div>
+                    <strong>Финансовая цель</strong>
+                    <small>Изменить цель</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+
+            <button class="setting-item" id="edit-budget">
+                <span>📅</span>
+
+                <div>
+                    <strong>Бюджет</strong>
+                    <small>Настроить месячный бюджет</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+
+            <button class="setting-item" id="reset-data">
+                <span>🗑️</span>
+
+                <div>
+                    <strong>Сбросить данные</strong>
+                    <small>Удалить историю расходов</small>
+                </div>
+
+                <b>→</b>
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <div class="modal-overlay" id="expense-modal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="modal-label">Новый расход</span>
+                    <h2>Добавить расход</h2>
+                </div>
+
+                <button class="close-modal" id="close-expense">
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="amount-container">
+
+                <label>Сумма</label>
+
+                <div class="amount-input">
+
+                    <input
+                        type="number"
+                        id="expense-amount"
+                        placeholder="0"
+                        inputmode="decimal"
+                    >
+
+                    <span>₽</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="category-container">
+
+                <label>Категория</label>
+
+                <div class="categories">
+
+                    <button class="category selected" data-category="food">
+                        <span>🍔</span>
+                        <small>Еда</small>
+                    </button>
+
+                    <button class="category" data-category="transport">
+                        <span>🚕</span>
+                        <small>Транспорт</small>
+                    </button>
+
+                    <button class="category" data-category="entertainment">
+                        <span>🎮</span>
+                        <small>Развлечения</small>
+                    </button>
+
+                    <button class="category" data-category="shopping">
+                        <span>🛒</span>
+                        <small>Покупки</small>
+                    </button>
+
+                    <button class="category" data-category="home">
+                        <span>🏠</span>
+                        <small>Жильё</small>
+                    </button>
+
+                    <button class="category" data-category="other">
+                        <span>📦</span>
+                        <small>Другое</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button class="save-expense" id="save-expense">
+                Добавить расход
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" data-screen="home">
+            <span>🏠</span>
+            <small>Главная</small>
+        </button>
+
+        <button class="nav-item" data-screen="analytics">
+            <span>📊</span>
+            <small>Анализ</small>
+        </button>
+
+        <button class="nav-item" data-screen="goals">
+            <span>🎯</span>
+            <small>Цели</small>
+        </button>
+
+        <button class="nav-item" data-screen="settings">
+            <span>⚙️</span>
+            <small>Настройки</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
+```
